@@ -7,27 +7,44 @@
     <title>ON GRANDFATHERS</title>
 
     <style>
-        body {
-            margin: 0;
-            background-color: yellow;
-            padding: 30px;
-            font-family: Arial, Helvetica, sans-serif;
-            color: black;
+        /* GENERAL SETTINGS */
+
+        * {
+            box-sizing: border-box;
         }
 
+        html {
+            min-height: 100%;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            background-color: yellow;
+            padding: clamp(16px, 3vw, 40px);
+            padding-bottom: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: black;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* HOME BUTTON */
+
         .home-button {
-            position: fixed;
-            top: 10px;
-            right: 25px;
-            width: 120px;
-            height: 120px;
+            position: absolute;
+            top: clamp(10px, 2vw, 25px);
+            right: clamp(10px, 2vw, 25px);
+            width: clamp(55px, 8vw, 120px);
+            height: clamp(55px, 8vw, 120px);
             display: block;
             z-index: 100;
         }
 
         .home-button img {
-            width: 120px;
-            height: 120px;
+            width: 100%;
+            height: 100%;
             object-fit: contain;
             transition: transform 0.2s ease;
         }
@@ -36,51 +53,51 @@
             transform: scale(1.05);
         }
 
+        /* HEADER */
+
+        .header {
+            position: relative;
+            padding-right: clamp(65px, 10vw, 140px);
+        }
+
         h1 {
             margin: 0;
             font-weight: 700;
-            font-size: 50px;
-            line-height: 1;
+            font-size: clamp(27px, 4vw, 50px);
+            line-height: 1.05;
             color: black;
+            overflow-wrap: break-word;
         }
 
         .subtitle {
             margin-top: 15px;
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 16px;
+            font-size: clamp(12px, 1.3vw, 16px);
             line-height: 1.4;
             font-weight: 400;
             color: black;
         }
 
-        .description {
-            position: fixed;
-            left: 30px;
-            right: 30px;
-            top: calc(50% + 300px);
-            font-family: Arial, Helvetica, sans-serif;
-            font-size: 16px;
-            line-height: 1.4;
-            font-weight: 400;
-            text-align: justify;
-            color: black;
-        }
+        /* IMAGE GALLERY */
 
         .project {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 60%;
-            height: 75vh;
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+
+            height: clamp(260px, 55vh, 650px);
+            height: clamp(260px, 55dvh, 650px);
+
+            margin: auto;
+            flex-shrink: 0;
+
             display: flex;
             justify-content: center;
             align-items: center;
         }
 
         .project > img {
-            max-width: 75%;
-            max-height: 80%;
+            max-width: calc(100% - 130px);
+            max-height: 100%;
             width: auto;
             height: auto;
             object-fit: contain;
@@ -88,37 +105,37 @@
             cursor: zoom-in;
         }
 
+        /* NAVIGATION ARROWS */
+
         .arrow {
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            width: 70px;
-            height: 100px;
+
+            width: clamp(35px, 6vw, 70px);
+            height: clamp(50px, 8vw, 100px);
+
             background: transparent;
             border: none;
             cursor: pointer;
+
             display: flex;
             align-items: center;
             justify-content: center;
+
             z-index: 10;
             padding: 0;
         }
 
         .arrow img {
-            width: 66px;
-            height: 66px;
-            max-width: none;
-            max-height: none;
+            width: clamp(30px, 5vw, 66px);
+            height: clamp(30px, 5vw, 66px);
             object-fit: contain;
             transition: transform 0.2s ease;
         }
 
         .left-arrow {
-            left: 2%;
-        }
-
-        .left-arrow img {
-            transform: none;
+            left: 0;
         }
 
         .left-arrow:hover img {
@@ -126,7 +143,7 @@
         }
 
         .right-arrow {
-            right: 2%;
+            right: 0;
         }
 
         .right-arrow img {
@@ -137,58 +154,92 @@
             transform: rotate(180deg) scale(1.1);
         }
 
-        .page-number {
-            position: fixed;
-            bottom: 15px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 14px;
+        /* DESCRIPTION */
+
+        .description {
+            width: 100%;
+            font-size: clamp(13px, 1.3vw, 16px);
+            line-height: 1.5;
+            font-weight: 400;
+            text-align: justify;
             color: black;
+
+            margin-top: 10px;
+            overflow-wrap: break-word;
         }
 
+        /* PAGE NUMBER */
+
+        .page-number {
+            text-align: center;
+            font-size: 14px;
+            color: black;
+            margin-top: 15px;
+            flex-shrink: 0;
+        }
+
+        /* ENLARGED IMAGE */
+
         .image-overlay {
-            display: none;
+            display: flex;
             position: fixed;
-            top: 0;
-            left: 0;
+            inset: 0;
+
             width: 100%;
             height: 100%;
+            height: 100dvh;
+
             background-color: yellow;
             z-index: 1000;
+
             justify-content: center;
             align-items: center;
+
             cursor: zoom-out;
+            padding: 15px;
+        }
+
+        .image-overlay[hidden] {
+            display: none;
         }
 
         .image-overlay img {
-            max-width: 95%;
-            max-height: 95%;
+            max-width: 100%;
+            max-height: 100%;
             width: auto;
             height: auto;
             object-fit: contain;
         }
 
+        /* TABLETS AND SMALLER SCREENS */
+
+        @media (max-width: 900px) {
+
+            .project {
+                height: clamp(250px, 50vh, 500px);
+                height: clamp(250px, 50dvh, 500px);
+            }
+
+            .description {
+                text-align: left;
+            }
+        }
+
+        /* MOBILE AND NARROW WINDOWS */
+
         @media (max-width: 600px) {
 
             body {
                 padding: 20px;
+                padding-bottom: 15px;
             }
 
-            .home-button {
-                top: 10px;
-                right: 10px;
-                width: 65px;
-                height: 65px;
-            }
-
-            .home-button img {
-                width: 65px;
-                height: 65px;
+            .header {
+                padding-right: 65px;
             }
 
             h1 {
-                font-size: 32px;
-                max-width: 75%;
+                font-size: clamp(24px, 7vw, 32px);
                 line-height: 1.05;
             }
 
@@ -196,32 +247,18 @@
                 margin-top: 12px;
                 font-size: 13px;
                 line-height: 1.4;
-                max-width: 90%;
             }
 
-            /* IMAGE AREA */
-
             .project {
-                position: relative;
-                top: auto;
-                left: auto;
-                transform: none;
-
-                width: 100%;
-                height: 40vh;
-                height: 40dvh;
+                height: clamp(220px, 40dvh, 350px);
                 min-height: 220px;
-                max-height: 350px;
-
                 margin: 20px auto 0;
             }
 
             .project > img {
-                max-width: 75%;
+                max-width: calc(100% - 85px);
                 max-height: 100%;
             }
-
-            /* ARROWS */
 
             .arrow {
                 width: 40px;
@@ -233,44 +270,38 @@
                 height: 38px;
             }
 
-            .left-arrow {
-                left: 2%;
-            }
-
-            .right-arrow {
-                right: 2%;
-            }
-
-            /* DESCRIPTION */
-
             .description {
-                position: static;
                 margin-top: 20px;
                 font-size: 13px;
-                line-height: 1.4;
+                line-height: 1.5;
                 text-align: left;
             }
 
-            /* PAGE NUMBER */
-
             .page-number {
-                position: fixed;
-                bottom: 12px;
                 font-size: 12px;
+                margin-top: 20px;
             }
 
-            /* ENLARGED IMAGE */
-
             .image-overlay img {
-                max-width: 95vw;
-                max-height: 90vh;
+                max-width: 95%;
+                max-height: 90%;
             }
         }
 
+        /* VERY NARROW SCREENS */
+
         @media (max-width: 380px) {
 
+            body {
+                padding: 15px;
+            }
+
+            .header {
+                padding-right: 55px;
+            }
+
             h1 {
-                font-size: 27px;
+                font-size: 25px;
             }
 
             .subtitle,
@@ -279,7 +310,17 @@
             }
 
             .project > img {
-                max-width: 72%;
+                max-width: calc(100% - 75px);
+            }
+        }
+
+        /* SHORT SCREENS */
+
+        @media (max-height: 600px) and (min-width: 601px) {
+
+            .project {
+                height: 45vh;
+                margin: 20px auto;
             }
         }
 
@@ -288,11 +329,17 @@
 
 <body>
 
+    <!-- HOME BUTTON -->
+
     <a href="index.html" class="home-button">
         <img src="image1.png" alt="Back to home">
     </a>
 
+
+    <!-- HEADER -->
+
     <div class="header">
+
         <h1>'ON GRANDFATHERS'</h1>
 
         <div class="subtitle">
@@ -304,47 +351,82 @@
             Exhibited in Paradise, The Hague as part of the<br>
             exhibition 'Where are you currently' vol.4.
         </div>
+
     </div>
 
-    <div class="description">
-        Some grandfathers say they can still drive, even when they can't, and some tell the same stories, again and again, and some don't tell anything at all, but they leave something that speaks for them.<br>
 
-        Yan and Luka tell the story of a made up someone, through objects that function chronologically as storytellers. Through scenography they turn fragments of the story into separate scenes, linked through reappearing motives.
-    </div>
+    <!-- IMAGE GALLERY -->
 
     <div class="project">
 
         <button
+            type="button"
             class="arrow left-arrow"
             onclick="previousImage()"
             aria-label="Previous image">
+
             <img src="arrow.png" alt="">
+
         </button>
+
 
         <img
             id="projectImage"
             src="grandfathers1.JPG"
-            alt="On Grandfathers">
+            alt="On Grandfathers"
+            tabindex="0">
+
 
         <button
+            type="button"
             class="arrow right-arrow"
             onclick="nextImage()"
             aria-label="Next image">
+
             <img src="arrow.png" alt="">
+
         </button>
 
     </div>
+
+
+    <!-- DESCRIPTION -->
+
+    <div class="description">
+
+        Some grandfathers say they can still drive, even when they can't, and some tell the same stories, again and again, and some don't tell anything at all, but they leave something that speaks for them.<br>
+
+        Yan and Luka tell the story of a made up someone, through objects that function chronologically as storytellers. Through scenography they turn fragments of the story into separate scenes, linked through reappearing motives.
+
+    </div>
+
+
+    <!-- PAGE NUMBER -->
 
     <div class="page-number" id="pageNumber">
         1 / 6
     </div>
 
-    <div class="image-overlay" id="imageOverlay">
+
+    <!-- ENLARGED IMAGE -->
+
+    <div
+        class="image-overlay"
+        id="imageOverlay"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Enlarged project image"
+        hidden>
+
         <img
             id="enlargedImage"
             src=""
             alt="Enlarged On Grandfathers image">
+
     </div>
+
+
+    <!-- JAVASCRIPT -->
 
     <script>
 
@@ -364,52 +446,107 @@
         const imageOverlay = document.getElementById("imageOverlay");
         const enlargedImage = document.getElementById("enlargedImage");
 
+
         function showImage() {
+
             image.src = images[currentImage];
 
             pageNumber.textContent =
                 (currentImage + 1) + " / " + images.length;
+
         }
+
 
         function nextImage() {
+
             currentImage = (currentImage + 1) % images.length;
+
             showImage();
+
         }
+
 
         function previousImage() {
-            currentImage = (currentImage - 1 + images.length) % images.length;
+
+            currentImage =
+                (currentImage - 1 + images.length) % images.length;
+
             showImage();
+
         }
 
-        image.addEventListener("click", function() {
+
+        // OPEN ENLARGED IMAGE
+
+        function openImage() {
+
             enlargedImage.src = image.src;
-            imageOverlay.style.display = "flex";
+
+            imageOverlay.hidden = false;
+
+        }
+
+
+        // CLOSE ENLARGED IMAGE
+
+        function closeImage() {
+
+            imageOverlay.hidden = true;
+
+        }
+
+
+        image.addEventListener("click", openImage);
+
+
+        image.addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter" || event.key === " ") {
+
+                event.preventDefault();
+
+                openImage();
+
+            }
+
         });
 
-        imageOverlay.addEventListener("click", function() {
-            imageOverlay.style.display = "none";
-        });
+
+        imageOverlay.addEventListener("click", closeImage);
+
+
+        // KEYBOARD NAVIGATION
 
         document.addEventListener("keydown", function(event) {
 
-            if (event.key === "Escape") {
-                imageOverlay.style.display = "none";
+            if (!imageOverlay.hidden) {
+
+                if (event.key === "Escape") {
+
+                    closeImage();
+
+                }
+
                 return;
+
             }
 
-            if (imageOverlay.style.display === "flex") {
-                return;
-            }
 
             if (event.key === "ArrowRight") {
+
                 nextImage();
+
             }
 
+
             if (event.key === "ArrowLeft") {
+
                 previousImage();
+
             }
 
         });
+
 
     </script>
 
